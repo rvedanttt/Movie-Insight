@@ -1,15 +1,16 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Movie Recommendation API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: movies
+    description: Movie recommendation operations
 paths:
   /healthz:
     get:
@@ -24,6 +25,140 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /movies/similar/{title}:
+    get:
+      operationId: getSimilarMovies
+      tags: [movies]
+      summary: Get similar movies
+      description: Returns ML-powered movie recommendations based on content similarity
+      parameters:
+        - name: title
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Movie title to find similar movies for
+      responses:
+        "200":
+          description: List of similar movies enriched with TMDB data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MovieListResponse"
+        "404":
+          description: Movie not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /movies/mood/{mood}:
+    get:
+      operationId: getMoviesByMood
+      tags: [movies]
+      summary: Get movies by mood
+      description: Returns movie recommendations based on emotional mood
+      parameters:
+        - name: mood
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [happy, sad, romantic, thrilling, excited, chill]
+          description: Mood to filter movies by
+      responses:
+        "200":
+          description: List of mood-matched movies
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MovieListResponse"
+
+  /movies/genre/{genre}:
+    get:
+      operationId: getMoviesByGenre
+      tags: [movies]
+      summary: Get movies by genre
+      description: Returns movies filtered by genre
+      parameters:
+        - name: genre
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Genre to filter by (e.g. Action, Comedy, Drama)
+      responses:
+        "200":
+          description: List of genre-filtered movies
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MovieListResponse"
+
+  /movies/random:
+    get:
+      operationId: getRandomMovies
+      tags: [movies]
+      summary: Get random movie recommendations
+      description: Returns a random selection of movie recommendations
+      responses:
+        "200":
+          description: Random movie recommendations
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MovieListResponse"
+
+  /movies/search:
+    get:
+      operationId: searchMovies
+      tags: [movies]
+      summary: Search movies
+      description: Search movies by title query
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Search query string
+      responses:
+        "200":
+          description: Search results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MovieListResponse"
+
+  /movies/trending:
+    get:
+      operationId: getTrendingMovies
+      tags: [movies]
+      summary: Get trending movies
+      description: Returns currently trending and highly rated movies
+      responses:
+        "200":
+          description: Trending movies
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MovieListResponse"
+
+  /movies/genres:
+    get:
+      operationId: getAllGenres
+      tags: [movies]
+      summary: Get all available genres
+      description: Returns a list of all available movie genres in the dataset
+      responses:
+        "200":
+          description: List of genres
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenreListResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +169,75 @@ components:
       required:
         - status
 
+    Movie:
+      type: object
+      required:
+        - id
+        - title
+      properties:
+        id:
+          type: integer
+          description: Internal movie ID
+        tmdb_id:
+          type: ["integer", "null"]
+          description: TMDB movie ID
+        title:
+          type: string
+          description: Movie title
+        overview:
+          type: ["string", "null"]
+          description: Movie overview/synopsis
+        genres:
+          type: array
+          items:
+            type: string
+          description: List of genres
+        rating:
+          type: ["number", "null"]
+          description: TMDB vote average
+        vote_count:
+          type: ["integer", "null"]
+          description: Number of votes
+        poster_path:
+          type: ["string", "null"]
+          description: Full TMDB poster image URL
+        backdrop_path:
+          type: ["string", "null"]
+          description: Full TMDB backdrop image URL
+        release_year:
+          type: ["integer", "null"]
+          description: Year of release
+        similarity_score:
+          type: ["number", "null"]
+          description: ML cosine similarity score (0-1)
+
+    MovieListResponse:
+      type: object
+      required:
+        - movies
+        - total
+      properties:
+        movies:
+          type: array
+          items:
+            $ref: "#/components/schemas/Movie"
+        total:
+          type: integer
+
+    GenreListResponse:
+      type: object
+      required:
+        - genres
+      properties:
+        genres:
+          type: array
+          items:
+            type: string
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
