@@ -1,0 +1,108 @@
+“Build a complete Movie Recommendation Website for my Machine Learning project using the exact specifications below. Follow everything step-by-step and do NOT use complex frameworks. Everything must be simple, clean, attractive, and easy to understand.”
+
+1. Machine Learning (Python)
+
+Use Python to build the actual ML recommender system.
+
+ML Requirements:
+Load a movie dataset (CSV).
+Preprocess text fields:
+title
+genres
+overview
+keywords
+cast
+crew
+Combine them into a single “features” text column.
+Convert text into vectors using TF-IDF Vectorizer.
+Compute cosine similarity matrix.
+Save:
+vectorizer.pkl
+similarity.pkl
+Use these functions:
+recommend_similar_movies(movie_title)
+recommend_movies_by_mood(mood)
+recommend_movies_by_genre(genre)
+random_recommendation()
+
+The ML system must produce recommendations WITHOUT using any external API.
+
+2. Backend (Flask API)
+
+Create a Flask backend that loads the ML model and exposes:
+
+/similar/<movie_title>
+/mood/<mood>
+/genre/<genre>
+/random
+/search/<query>
+
+Return JSON responses only.
+
+No authentication. No database. Keep it simple.
+
+3. TMDB API Integration
+
+Use TMDB API ONLY for:
+
+Posters
+Backdrop images
+Ratings
+Overview text
+
+Do NOT use TMDB for recommendations.
+The ML model should generate the recommendations; TMDB only enriches them.
+
+4. Frontend (Simple but Attractive UI)
+
+Use HTML + CSS + Vanilla JavaScript ONLY.
+
+UI Style Requirements:
+Use basic but attractive colors like:
+Red (#E53935)
+Yellow (#FFEB3B)
+Black (#000)
+White (#fff)
+Use a clean, modern layout.
+Use subtle animations (CSS only).
+Keep everything easy to modify.
+UI Components:
+Search bar → type a movie → shows similar movies.
+Mood Buttons (colored):
+Happy (Yellow)
+Sad (Blue)
+Romantic (Red)
+Thrilling (Black/Red)
+Excited (Orange)
+Chill (Green)
+Genre buttons (simple colored cards).
+Movie grid cards (poster + title + rating).
+Dark/Light mode toggle.
+Loading spinner.
+
+Ensure the site looks aesthetic, not too fancy, but visually appealing.
+
+5. Project Structure
+
+Create this file structure:
+
+project/
+│── backend/
+│   ├── app.py
+│   ├── model.py
+│   ├── data.csv
+│   ├── vectorizer.pkl
+│   ├── similarity.pkl
+│
+│── frontend/
+│   ├── index.html
+│   ├── style.css
+│   ├── script.js
+6. Important Rules
+No React, No Next.js, No Vue.
+No Tailwind, Bootstrap, or heavy UI libraries.
+Only Python, Flask, HTML, CSS, and JS.
+Clean, readable code with comments.
+UI must be attractive but simple, with red/yellow theme accents.
+
+“Build the full working project exactly with the above requirements.”
